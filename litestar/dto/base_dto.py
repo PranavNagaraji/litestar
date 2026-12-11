@@ -26,11 +26,11 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Collection, Generator
     from typing import Any, ClassVar, Self
 
-    from litestar._openapi.schema_generation import SchemaCreator
     from litestar.connection import ASGIConnection
     from litestar.dto.data_structures import DTOFieldDefinition
     from litestar.handlers.base import BaseRouteHandler
     from litestar.openapi.spec import Reference, Schema
+    from litestar.types.protocols import SchemaCreatorProtocol
     from litestar.types.serialization import LitestarEncodableType
 
 __all__ = ("AbstractDTO",)
@@ -205,7 +205,7 @@ class AbstractDTO(Generic[T]):
 
     @classmethod
     def create_openapi_schema(
-        cls, field_definition: FieldDefinition, route_handler: BaseRouteHandler, schema_creator: SchemaCreator
+        cls, field_definition: FieldDefinition, route_handler: BaseRouteHandler, schema_creator: SchemaCreatorProtocol
     ) -> Reference | Schema:
         """Create an OpenAPI request body.
 

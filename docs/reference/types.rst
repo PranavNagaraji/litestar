@@ -153,6 +153,9 @@ Protocols
 
 .. autoclass:: litestar.types.Logger
 
+.. autoclass:: litestar.types.SchemaCreatorProtocol
+    :members:
+
 
 Composite Types
 ---------------

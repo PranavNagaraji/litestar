@@ -77,7 +77,7 @@ from .debugger_types import Debugger
 from .empty import Empty, EmptyType
 from .helper_types import MaybePartial, OptionalSequence, SSEData, StreamType, SyncOrAsyncUnion
 from .internal_types import ControllerRouterHandler, ReservedKwargs, RouteHandlerMapItem, RouteHandlerType
-from .protocols import DataclassProtocol, Logger
+from .protocols import DataclassProtocol, Logger, SchemaCreatorProtocol
 from .serialization import DataContainerType, LitestarEncodableType
 
 __all__ = (
@@ -145,6 +145,7 @@ __all__ = (
     "RouteHandlerMapItem",
     "RouteHandlerType",
     "SSEData",
+    "SchemaCreatorProtocol",
     "Scope",
     "ScopeSession",
     "Scopes",

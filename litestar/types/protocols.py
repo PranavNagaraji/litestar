@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 from collections.abc import Collection, Iterable
-from typing import Any, ClassVar, Protocol, TypeVar, runtime_checkable
+from typing import TYPE_CHECKING, Any, ClassVar, Protocol, TypeVar, runtime_checkable
+
+if TYPE_CHECKING:
+    from litestar.openapi.spec import Reference, Schema
+    from litestar.typing import FieldDefinition
 
 __all__ = (
     "DataclassProtocol",
     "InstantiableCollection",
     "Logger",
+    "SchemaCreatorProtocol",
 )
 
 
@@ -102,6 +107,21 @@ class DataclassProtocol(Protocol):
     """Protocol for instance checking dataclasses"""
 
     __dataclass_fields__: ClassVar[dict[str, Any]]
+
+
+class SchemaCreatorProtocol(Protocol):
+    """Protocol for the factory that creates OpenAPI schemas from field definitions."""
+
+    def for_field_definition(self, field_definition: FieldDefinition) -> Schema | Reference:
+        """Create a schema for a given field definition.
+
+        Args:
+            field_definition: A field definition.
+
+        Returns:
+            A schema, or a reference to a schema registered as a component.
+        """
+        ...
 
 
 T_co = TypeVar("T_co", covariant=True)
